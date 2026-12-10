@@ -1,0 +1,18 @@
+# Generated packages and build tools
+web-ext-artifacts/
+node_modules/
+*.xpi
+*.zip
+dist/
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,77 @@
+{
+  "manifest_version": 2,
+  "name": "Screen Notes",
+  "version": "1.2.6",
+  "description": "Save selected text, text from images, or screenshots as notes in categories. The category is suggested from the topic.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "screen-notes@local",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "<all_urls>",
+    "storage",
+    "unlimitedStorage",
+    "contextMenus",
+    "activeTab",
+    "clipboardWrite"
+  ],
+  "background": {
+    "scripts": [
+      "lib/tesseract/tesseract.min.js",
+      "shared/i18n.js",
+      "shared/imgdb.js",
+      "shared/store.js",
+      "shared/categorizer.js",
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "shared/i18n.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_icon": "icons/icon.svg",
+    "default_title": "Screen Notes",
+    "default_popup": "popup/popup.html"
+  },
+  "commands": {
+    "ocr-region": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "Select a screen area and recognize its text"
+    },
+    "shot-region": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Save a screenshot of a screen area to notes"
+    },
+    "save-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Save the selected text to notes"
+    }
+  },
+  "content_security_policy": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+}

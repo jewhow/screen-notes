@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Notes</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<aside class="side" id="sidebar">
+  <div class="brand">
+    <img src="../icons/icon.svg" alt="" class="brand-icon">
+    <h1>Screen Notes</h1>
+  </div>
+  <div class="side-scroll">
+  <div class="side-label" data-i18n="side.cats"></div>
+  <nav id="cats" data-i18n-aria="side.cats"></nav>
+
+  <form id="newcat" class="newcat">
+    <div class="newcat-row">
+      <input id="newcat-name" maxlength="40" data-i18n-placeholder="newcat.ph" data-i18n-aria="newcat.ph">
+      <button type="submit" data-i18n="newcat.add"></button>
+    </div>
+    <details class="newcat-options">
+      <summary data-i18n="newcat.appearance"></summary>
+      <div class="newcat-options-panel">
+        <div class="newcat-color-row">
+          <span data-i18n="newcat.color"></span>
+          <div id="newcat-swatches" class="mini-swatches"></div>
+          <label class="newcat-custom-color" data-i18n-title="color.custom">
+            <input type="color" id="newcat-custom" value="#905cff" data-i18n-aria="color.custom">
+          </label>
+        </div>
+        <label class="newcat-icon-row">
+          <span data-i18n="newcat.icon"></span>
+          <select id="newcat-icon"></select>
+        </label>
+      </div>
+    </details>
+  </form>
+  </div>
+
+  <div class="settings">
+    <button type="button" id="settings-btn" class="settings-btn" aria-expanded="false" aria-controls="settings-pop">
+      <span class="settings-label"><svg viewBox="0 -0.5 24 24" aria-hidden="true"><path d="M10 2h4l.6 3a8 8 0 0 1 1.5.9L19 5l2 3.5-2 2.1a8.5 8.5 0 0 1 0 1.8l2 2.1-2 3.5-2.9-.9a8 8 0 0 1-1.5.9L14 21h-4l-.6-3a8 8 0 0 1-1.5-.9L5 18l-2-3.5 2-2.1a8.5 8.5 0 0 1 0-1.8L3 8.5 5 5l2.9.9a8 8 0 0 1 1.5-.9L10 2Z"/><circle cx="12" cy="11.5" r="3"/></svg><span data-i18n="settings.btn"></span></span>
+      <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <div id="settings-pop" class="pop settings-pop" role="group" data-i18n-aria="settings.btn">
+      <div class="settings-head">
+        <strong data-i18n="settings.btn"></strong>
+        <button type="button" id="settings-close" class="settings-close" data-i18n-aria="settings.close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <label class="field-row">
+        <span data-i18n="settings.language"></span>
+        <select id="opt-lang">
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+        </select>
+      </label>
+      <label class="field-row">
+        <span data-i18n="settings.theme"></span>
+        <select id="opt-theme">
+          <option value="system" data-i18n="theme.system"></option>
+          <option value="light" data-i18n="theme.light"></option>
+          <option value="dark" data-i18n="theme.dark"></option>
+        </select>
+      </label>
+      <fieldset>
+        <legend data-i18n="settings.ocrLangs"></legend>
+        <label><input type="checkbox" name="lang" value="rus"> Русский</label>
+        <label><input type="checkbox" name="lang" value="eng"> English</label>
+        <label><input type="checkbox" name="lang" value="slk"> Slovenčina</label>
+        <label><input type="checkbox" name="lang" value="ukr"> Українська</label>
+        <p class="note" data-i18n="settings.ocrHint"></p>
+      </fieldset>
+      <label class="opt"><input type="checkbox" id="opt-fab"> <span data-i18n="settings.fab"></span></label>
+
+      <div class="acc-wrap">
+        <button type="button" id="sc-btn" class="acc-btn" aria-expanded="false" aria-controls="sc-acc">
+          <span data-i18n="settings.shortcuts"></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="sc-acc" class="acc" role="group" data-i18n-aria="settings.shortcuts">
+          <div class="acc-inner">
+            <p class="note" data-i18n="shortcuts.hint"></p>
+            <div id="sc-list"></div>
+            <p id="sc-msg" class="note sc-msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+<button type="button" id="sidebar-backdrop" tabindex="-1" aria-hidden="true"></button>
+
+<main>
+  <button type="button" id="sidebar-toggle" aria-expanded="false" aria-controls="sidebar" data-i18n-aria="side.cats" data-i18n-title="side.cats">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+    <span>Screen Notes</span>
+  </button>
+  <header class="top">
+    <div class="heading"><div class="eyebrow" data-i18n="notes.eyebrow"></div><h2 id="view-title"></h2><span id="view-count"></span></div>
+    <input type="search" id="q" data-i18n-placeholder="search.ph" data-i18n-aria="search.ph">
+    <div class="tools">
+      <div class="view-tools">
+        <div class="layout-toggle" role="group" data-i18n-aria="view.layout">
+          <button type="button" id="layout-grid" aria-pressed="true" data-i18n-title="view.grid" data-i18n-aria="view.grid">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button type="button" id="layout-list" aria-pressed="false" data-i18n-title="view.list" data-i18n-aria="view.list">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12"/><path d="M3 5h.01M3 12h.01M3 19h.01"/></svg>
+          </button>
+        </div>
+        <select id="sort-order" data-i18n-aria="sort.label">
+          <option value="newest" data-i18n="sort.newest"></option>
+          <option value="oldest" data-i18n="sort.oldest"></option>
+          <option value="az" data-i18n="sort.az"></option>
+        </select>
+      </div>
+      <div class="colorwrap">
+        <button type="button" id="color-btn" aria-expanded="false" aria-controls="color-pop" hidden>
+          <i class="dot" id="color-dot"></i><span data-i18n="tool.color"></span>
+        </button>
+        <div id="color-pop" class="pop color-pop" role="group" data-i18n-aria="color.title">
+          <div class="swatches" id="swatches"></div>
+          <label class="custom"><span data-i18n="color.custom"></span><input type="color" id="color-custom"></label>
+          <button type="button" id="color-auto" class="linkbtn" data-i18n="color.auto"></button>
+        </div>
+      </div>
+      <div class="iconwrap">
+        <button type="button" id="icon-btn" aria-expanded="false" aria-controls="icon-pop" hidden>
+          <span class="tool-icon-mark" id="icon-current"></span><span data-i18n="tool.icon"></span>
+        </button>
+        <div id="icon-pop" class="pop icon-pop" role="group" data-i18n-aria="icon.title">
+          <p class="pop-title" data-i18n="icon.title"></p>
+          <div id="icon-options" class="icon-options"></div>
+        </div>
+      </div>
+      <button type="button" id="rename" hidden data-i18n="tool.rename"></button>
+      <button type="button" id="delcat" hidden data-i18n="tool.delcat"></button>
+      <div class="exportwrap">
+        <button type="button" id="export-btn" aria-expanded="false" aria-controls="export-pop" data-i18n-title="tool.more" data-i18n-aria="tool.more">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="19" cy="12" r="1.75"/></svg>
+        </button>
+        <div id="export-pop" class="pop export-pop" role="group" data-i18n-aria="tool.more">
+          <button type="button" id="exp-md" data-i18n="tool.expMd"></button>
+          <button type="button" id="exp-json" data-i18n="tool.expJson"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section id="list" aria-live="polite"></section>
+</main>
+<div id="note-overlay" class="note-overlay" hidden>
+  <section class="note-dialog" role="dialog" aria-labelledby="note-dialog-title">
+    <header class="note-dialog-header">
+      <h2 id="note-dialog-title" data-i18n="card.detailTitle"></h2>
+      <button type="button" id="note-dialog-close" data-i18n-aria="card.closeDetail" data-i18n-title="card.closeDetail">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div id="note-dialog-content" class="note-dialog-content"></div>
+  </section>
+</div>
+<div id="note-action-menu" class="note-action-menu" role="menu" data-i18n-aria="card.actions" hidden></div>
+<div id="settings-toast" class="settings-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="../shared/i18n.js"></script>
+<script src="../shared/imgdb.js"></script>
+<script src="../shared/store.js"></script>
+<script src="notes.js"></script>
+</body>
+</html>
