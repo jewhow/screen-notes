@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{color-scheme:light;--ink:#24232a;--muted:#65646d;--paper:#f5f5f7;--tile:#fff;--line:#dedde3;--hover:#eeeef2;--accent:#6435b1;--soft:#eee8fa;--on-accent:#fff}
+  :root[data-theme=dark]{color-scheme:dark;--ink:#fbfbfe;--muted:#b4b3bc;--paper:#131215;--tile:#252428;--line:#36353a;--hover:#333137;--accent:#b89cff;--soft:#393047;--on-accent:#211b2d}
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#fbfbfe;--muted:#b4b3bc;--paper:#131215;--tile:#252428;--line:#36353a;--hover:#333137;--accent:#b89cff;--soft:#393047;--on-accent:#211b2d}}
+  *{box-sizing:border-box}
+  body{margin:0;width:328px;padding:11px;background:var(--paper);color:var(--ink);font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{display:flex;align-items:center;gap:9px;padding:1px 2px 3px}
+  header img{width:34px;height:34px;flex:none}
+  h1{font-size:17px;line-height:1.2;margin:0;font-weight:700}
+  header p{font-size:11.5px;color:var(--muted);margin:3px 0 0}
+  h2{margin:8px 2px 5px;color:var(--muted);font-size:10.5px;letter-spacing:.075em;text-transform:uppercase;font-weight:650}
+  .group{border:1px solid var(--line);border-radius:13px;background:var(--tile);padding:3px}
+  button{display:flex;align-items:center;gap:8px;width:100%;padding:6px 7px;border:0;border-radius:9px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:38px}
+  button:hover{background:var(--hover)}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .action-icon{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:8px;background:var(--soft);color:var(--accent)}
+  svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  .action-label{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:550}
+  .k{color:var(--muted);font-size:9.5px;white-space:nowrap;padding:2px 4px;border:1px solid var(--line);border-radius:5px;background:var(--paper);flex:none}
+  .k:empty{display:none}
+  #open{margin-top:10px;min-height:40px;background:var(--accent);color:var(--on-accent);font-weight:650;padding:8px 10px;border-radius:11px}
+  #open:hover{filter:brightness(1.08)}
+  #open:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  #open .action-icon{width:24px;flex-basis:24px;height:24px;background:none;color:inherit}
+  #count{min-width:24px;text-align:center;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--on-accent) 14%,transparent);font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #count:empty{display:none}
+  .arrow{flex:none;width:15px;height:15px}
+</style>
+</head>
+<body>
+  <header><img src="../icons/icon.svg" alt=""><div><h1>Screen Notes</h1><p data-i18n="popup.subtitle"></p></div></header>
+  <h2 data-i18n="popup.textGroup"></h2>
+  <div class="group">
+    <button type="button" id="region"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M8 9h8m-4 0v7m-2 0h4"/></svg></span><span class="action-label" data-i18n="popup.region"></span><span class="k" id="k-region"></span></button>
+    <button type="button" id="selection"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h12M4 15h16M4 20h12"/><rect x="3" y="8" width="17" height="4" rx="1" fill="currentColor" opacity=".3" stroke="none"/></svg></span><span class="action-label" data-i18n="popup.selection"></span><span class="k" id="k-selection"></span></button>
+  </div>
+  <h2 data-i18n="popup.imageGroup"></h2>
+  <div class="group">
+    <button type="button" id="shot"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/><rect x="7" y="7" width="10" height="10" rx="2"/><circle cx="12" cy="12" r="2"/></svg></span><span class="action-label" data-i18n="popup.shot"></span><span class="k" id="k-shot"></span></button>
+    <button type="button" id="shotfull"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-5 0h10m-9-8 3-3 4 4 2-2 3 3"/></svg></span><span class="action-label" data-i18n="popup.shotFull"></span></button>
+  </div>
+  <button type="button" id="open"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M12 8h5m-5 4h5m-5 4h3"/></svg></span><span class="action-label" data-i18n="popup.open"></span><span id="count"></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  <script src="../shared/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

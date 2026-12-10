@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="base" x1="12" y1="4" x2="112" y2="124" gradientUnits="userSpaceOnUse"><stop stop-color="#43206f"/><stop offset=".58" stop-color="#281344"/><stop offset="1" stop-color="#160d2b"/></linearGradient>
+    <linearGradient id="flare" x1="10" y1="102" x2="112" y2="25" gradientUnits="userSpaceOnUse"><stop stop-color="#ff8e3d"/><stop offset=".48" stop-color="#f45191"/><stop offset="1" stop-color="#9862ff"/></linearGradient>
+    <linearGradient id="paper" x1="43" y1="34" x2="82" y2="94" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8ddff"/></linearGradient>
+    <filter id="shadow" x="25" y="23" width="80" height="96" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="29" fill="url(#base)"/>
+  <path d="M4 91c19-20 34-15 49-3 17 14 35 13 72-13v21c-15 21-31 29-61 29H32C16 125 6 114 4 101V91Z" fill="url(#flare)" opacity=".8"/>
+  <path d="M22 39V31a9 9 0 0 1 9-9h9M106 39V31a9 9 0 0 0-9-9h-9M22 89v8a9 9 0 0 0 9 9h9M106 89v8a9 9 0 0 1-9 9h-9" fill="none" stroke="url(#flare)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M42 34h31l20 20v38a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8V42a8 8 0 0 1 7-8Z" fill="#090516" opacity=".28" filter="url(#shadow)"/>
+  <path d="M41 32h31l20 20v39a8 8 0 0 1-8 8H42a8 8 0 0 1-8-8V40a8 8 0 0 1 7-8Z" fill="url(#paper)"/>
+  <path d="M72 32v13a7 7 0 0 0 7 7h13" fill="#cfc0ef"/>
+  <path d="M47 64h37M47 77h29" stroke="#62418f" stroke-width="6" stroke-linecap="round"/>
+</svg>
